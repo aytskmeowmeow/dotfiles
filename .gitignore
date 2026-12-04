@@ -17,12 +17,17 @@
 .zshrc.local
 .nvim.local.lua
 .config/gh/*
+# gcloud の認証情報・トークン DB を含むため丸ごと追跡しない
+.config/gcloud/
 
 # FVM Version Cache
 *.fvm
 
 # Raycast extensions (再インストール可能な生成物。自動更新で大量 diff が出るため追跡しない)
 .config/raycast/extensions/
+
+# Raycast が生成する Node のコンパイルキャッシュ
+.config/raycast/node-compile-cache/
 
 # CLI ツールの設定キャッシュ (lastUpdateCheck 等が自動更新され diff が出るため追跡しない)
 .config/configstore/
