@@ -63,6 +63,14 @@ if [ -f "$DOTFILES_DIR/.claude/CLAUDE.md" ]; then
     ln -snfv "$DOTFILES_DIR/.claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
 fi
 
+# .claude/statusline の個別処理 (スクリプトだけ symlink する。settings.json の statusLine キーは手動で設定する)
+# 詳細は .claude/statusline/README.md を参照
+if [ -f "$DOTFILES_DIR/.claude/statusline/statusline-command.sh" ]; then
+    echo "Setting up Claude Code statusline..."
+    mkdir -p "$HOME/.claude"
+    ln -snfv "$DOTFILES_DIR/.claude/statusline/statusline-command.sh" "$HOME/.claude/statusline-command.sh"
+fi
+
 # .claude/hooks/commit-workflow-reminder.sh の個別処理
 # フックスクリプトは symlink で配置し、settings.json には jq で冪等マージする。
 # settings.json は各マシン固有の実体ファイルとして維持する（symlink しない）:
