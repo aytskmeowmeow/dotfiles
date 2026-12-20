@@ -61,6 +61,9 @@ if [ -f "$DOTFILES_DIR/.claude/CLAUDE.md" ]; then
     echo "Setting up .claude/CLAUDE.md..."
     mkdir -p "$HOME/.claude"
     ln -snfv "$DOTFILES_DIR/.claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+    if [ -f "$DOTFILES_DIR/ai/COMMON.md" ]; then
+        ln -snfv "$DOTFILES_DIR/ai/COMMON.md" "$HOME/.claude/COMMON.md"
+    fi
 fi
 
 # .gemini/config の個別処理 (Antigravity 用。ディレクトリは丸ごとリンクせず、ファイル単位で配置し
@@ -73,6 +76,9 @@ if [ -d "$DOTFILES_DIR/.gemini/config" ]; then
             ln -snfv "$DOTFILES_DIR/.gemini/config/$f" "$HOME/.gemini/config/$f"
         fi
     done
+    if [ -f "$DOTFILES_DIR/ai/COMMON.md" ]; then
+        ln -snfv "$DOTFILES_DIR/ai/COMMON.md" "$HOME/.gemini/config/COMMON.md"
+    fi
 fi
 
 # .claude/statusline の個別処理 (スクリプトだけ symlink する。settings.json の statusLine キーは手動で設定する)
