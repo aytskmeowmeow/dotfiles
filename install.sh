@@ -26,7 +26,7 @@ echo "Starting setup..."
 for f in .??*; do
     # シンボリックリンクを作成したくないファイル/ディレクトリを除外
     case "$f" in
-        .git | .gitmodules | .gitignore | .gitconfig.local.template | .nvim.local.lua.template | README.md | LICENSE | install.sh | .ssh | .claude ) # スクリプト名やREADMEなどを追加
+        .git | .gitmodules | .gitignore | .gitconfig.local.template | .nvim.local.lua.template | README.md | LICENSE | install.sh | .ssh | .claude | .gemini ) # スクリプト名やREADMEなどを追加
             echo "Skipping $f"
             continue
             ;;
@@ -61,6 +61,18 @@ if [ -f "$DOTFILES_DIR/.claude/CLAUDE.md" ]; then
     echo "Setting up .claude/CLAUDE.md..."
     mkdir -p "$HOME/.claude"
     ln -snfv "$DOTFILES_DIR/.claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+fi
+
+# .gemini/config の個別処理 (Antigravity 用。ディレクトリは丸ごとリンクせず、ファイル単位で配置し
+# マシン固有の config.json / mcp_config.json / projects / sidecars 等はそのまま維持する)
+if [ -d "$DOTFILES_DIR/.gemini/config" ]; then
+    echo "Setting up .gemini/config (Antigravity)..."
+    mkdir -p "$HOME/.gemini/config"
+    for f in AGENTS.md skills.json hooks.json; do
+        if [ -f "$DOTFILES_DIR/.gemini/config/$f" ]; then
+            ln -snfv "$DOTFILES_DIR/.gemini/config/$f" "$HOME/.gemini/config/$f"
+        fi
+    done
 fi
 
 # .claude/statusline の個別処理 (スクリプトだけ symlink する。settings.json の statusLine キーは手動で設定する)

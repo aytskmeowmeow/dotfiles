@@ -1,0 +1,104 @@
+{
+  "commit-workflow": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/skills/hooks/commit-workflow-reminder.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "read_file|view_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/skills/hooks/commit-workflow-flag.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "git-push-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/skills/hooks/block-force-push.py"
+          },
+          {
+            "type": "command",
+            "command": "~/skills/hooks/ask-git-push.py"
+          }
+        ]
+      }
+    ]
+  },
+  "gh-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/skills/hooks/gh-write-guard.py"
+          }
+        ]
+      },
+      {
+        "matcher": "run_command|write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/skills/hooks/gh-allowlist-guard.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "secret-file-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|read_file|write_file|edit_file|view_file|write_to_file|replace_file_content|multi_replace_file_content|grep_search|find_by_name|list_dir|view_file_outline|view_code_item|run_workflow",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/skills/hooks/secret-file-guard.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "sbx-source-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/skills/hooks/sbx-source-guard.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "ai-config-edit-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/skills/hooks/ask-ai-config-edit.py"
+          }
+        ]
+      }
+    ]
+  }
+}

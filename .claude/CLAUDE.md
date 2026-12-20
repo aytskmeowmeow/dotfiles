@@ -25,8 +25,8 @@
 モデルの能力に合わせて、AI 設定の分量や中身を Claude の判断で見直してよい（手順を減らす、
 冗長なルールを削る、足りないルールを足す、古くなった記述を直す、など）。
 
-- 対象: グローバルとプロジェクトの `CLAUDE.md`、skill、hook、agent、command など
-  （`~/skills`、`~/dotfiles/.claude`、各プロジェクトの `.claude/` 配下）
+- 対象: グローバルとプロジェクトの `CLAUDE.md` / `AGENTS.md` / `GEMINI.md`、skill、hook、agent、command など
+  （`~/skills`、`~/dotfiles/.claude`、`~/dotfiles/.gemini`、各プロジェクトの `.claude/`・`.agents/` 配下）
 - 対象外: チームで共有している repo に commit されている AI 設定（各 repo の `CLAUDE.md` など）。
   変えたい場合は提案にとどめる
 - 変更の直前には hook（`ask-ai-config-edit.py`）が承認を求める。承認画面で判断できるよう、
